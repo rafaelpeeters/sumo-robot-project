@@ -79,19 +79,21 @@ while True:
                 vector[0] = frontCoord[0] - rearCoord[0]
                 vector[1] = frontCoord[1] - rearCoord[1]
 
-                oppFrontCoord = result[18:20]    # [x,y]
-                oppRearCoord = result[22:24]
+                middleCoord = result[8:10]    # [x,y]
+                oppMiddleCoord = result[20:22]
                 oppVector = [0,0]
-                oppVector[0] = -(oppFrontCoord[0] - oppRearCoord[0])
-                oppVector[1] = -(oppFrontCoord[1] - oppRearCoord[1])
+                oppVector[0] = oppMiddleCoord[0] - middleCoord[0]
+                oppVector[1] = oppMiddleCoord[1] - middleCoord[1]
 
                 angle = vectorLab.angleRad(vector, oppVector)
-                print("our robot id : ", result[0], "opponent id : ", result[12])
-                print("our robot coords : " , result[6:12] , "opponent coords", result[18:24], vector, "angle: ", angle*180/math.pi)
+                angle = angle*180/math.pi
                 
-                if angle < 0:
+                print("our robot id : ", result[0], "opponent id : ", result[12])
+                print("our robot coords : " , result[6:12] , "opponent coords", result[18:24], vector, "angle: ", angle)
+                
+                if angle < -2:
                         myMotors.motorRotationDirectionControl(-100000)
-                elif angle > 0:
+                elif angle > 2:
                     myMotors.motorRotationDirectionControl(100000)
                 else:
                     myMotors.motorRotationDirectionControl(0)
@@ -104,18 +106,21 @@ while True:
                 vector[0] = frontCoord[0] - rearCoord[0]
                 vector[1] = frontCoord[1] - rearCoord[1]
 
-                oppFrontCoord = result[6:8]    # [x,y]
-                oppRearCoord = result[10:12]
+                middleCoord = result[20:22]    # [x,y]
+                oppMiddleCoord = result[8:10]
                 oppVector = [0,0]
-                oppVector[0] = -(oppFrontCoord[0] - oppRearCoord[0])
-                oppVector[1] = -(oppFrontCoord[1] - oppRearCoord[1])
+                oppVector[0] = oppMiddleCoord[0] - middleCoord[0]
+                oppVector[1] = oppMiddleCoord[1] - middleCoord[1]
                             
                 angle = vectorLab.angleRad(vector, oppVector)
+                angle = angle*180/math.pi
+
                 print("opponent id : ", result[0], "our robot id : ", result[12])
-                print("opponent coords : " , result[6:12] , "our robot coords", result[18:24], vector, "angle: ", angle*180/math.pi)
-                if angle < 0:
+                print("opponent coords : " , result[6:12] , "our robot coords", result[18:24], vector, "angle: ", angle)
+
+                if angle < -2:
                         myMotors.motorRotationDirectionControl(-100000)
-                elif angle > 0:
+                elif angle > 2:
                     myMotors.motorRotationDirectionControl(100000)
                 else:
                     myMotors.motorRotationDirectionControl(0)

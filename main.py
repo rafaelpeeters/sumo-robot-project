@@ -62,9 +62,9 @@ myMotors = motorLab.motors()
 ourID = 2
 K = 100
 
-mySensors = sensorLab.sensors(50000)
+mySensors = sensorLab.sensors(60000)
 
-while True:
+while mySensors.isBorderDetectedByCNYLeft() == False and mySensors.isBorderDetectedByCNYRight() == False:
     time.sleep(0.2)
     try :
         format = "h"*24
@@ -120,18 +120,25 @@ while True:
             print(mySensors.isBorderDetectedByCNYLeft())
             print(mySensors.isBorderDetectedByCNYRight())
             if  mySensors.isBorderDetectedByCNYLeft() == False and mySensors.isBorderDetectedByCNYRight() == False:
-                myMotors.motorLeftControl(100000)    # min: 10000, max: 100000 ?
-                myMotors.motorRightControl(100000)
+                myMotors.motorLeftControl(80000)    # min: 10000, max: 100000 ?
+                myMotors.motorRightControl(80000)
                 print("moving forward")
-            if mySensors.isBorderDetectedByCNYLeft() == True and mySensors.isBorderDetectedByCNYRight() == True:
-                myMotors.motorLeftControl(0)    # min: 10000, max: 100000 ?
-                myMotors.motorRightControl(0)
+            print(mySensors.isBorderDetectedByCNYLeft())
+            print(mySensors.getCNY1Left())
+            if mySensors.isBorderDetectedByCNYLeft() == True or mySensors.isBorderDetectedByCNYRight() == True:
+                            myMotors.motorLeftControl(0)    # min: 10000, max: 100000 ?
+                            myMotors.motorRightControl(0)
+                            print("robot stopped")
 
 
     except:
         print("ERROR: Exception!")
-        if mySensors.isBorderDetectedByCNYLeft() == True and mySensors.isBorderDetectedByCNYRight() == True:
+        print(mySensors.isBorderDetectedByCNYLeft())
+        print(mySensors.getCNY1Left())
+        if mySensors.isBorderDetectedByCNYLeft() == True or mySensors.isBorderDetectedByCNYRight() == True:
                         myMotors.motorLeftControl(0)    # min: 10000, max: 100000 ?
                         myMotors.motorRightControl(0)
                         print("robot stopped")
-        
+
+myMotors.motorLeftControl(0)    # min: 10000, max: 100000 ?
+myMotors.motorRightControl(0)        

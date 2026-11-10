@@ -60,7 +60,7 @@ s.bind(("0.0.0.0", 5000))
 
 myMotors = motorLab.motors() 
 ourID = 2
-K = 300
+K = 100
 
 mySensors = sensorLab.sensors(50000)
 
@@ -108,22 +108,30 @@ while True:
         print("our robot coords : " , result[6:12] , "opponent coords", result[18:24], vector, "angle: ", angle)
         pwmSpeed = int(K*angle)
         # pwmSpeed = 100000
-        if angle < -15:
+        if angle < -20:
             myMotors.motorRotationDirectionControl(pwmSpeed-10000)
             print("motor turning", pwmSpeed-10000)
-        elif angle > 15:
+        elif angle > 20:
             myMotors.motorRotationDirectionControl(pwmSpeed+10000)
             print("motor turning", pwmSpeed+10000)
         else:
             myMotors.motorRotationDirectionControl(0)
-            print("robot not ratating")
-            if not mySensors.isBorderDetectedByCNYLeft and not mySensors.isBorderDetectedByCNYRight()
-                myMotors.motorLeftControl(10000)    # min: 10000, max: 100000 ?
-                myMotors.motorRightControl(10000)
-            if mySensors.isBorderDetectedByCNYLeft and mySensors.isBorderDetectedByCNYRight()
-                myMotors.motorLeftControl(10000)    # min: 10000, max: 100000 ?
-                myMotors.motorRightControl(10000)
+            print("robot not rotating")
+            print(mySensors.isBorderDetectedByCNYLeft())
+            print(mySensors.isBorderDetectedByCNYRight())
+            if  mySensors.isBorderDetectedByCNYLeft() == False and mySensors.isBorderDetectedByCNYRight() == False:
+                myMotors.motorLeftControl(100000)    # min: 10000, max: 100000 ?
+                myMotors.motorRightControl(100000)
+                print("moving forward")
+            if mySensors.isBorderDetectedByCNYLeft() == True and mySensors.isBorderDetectedByCNYRight() == True:
+                myMotors.motorLeftControl(0)    # min: 10000, max: 100000 ?
+                myMotors.motorRightControl(0)
 
 
     except:
         print("ERROR: Exception!")
+        if mySensors.isBorderDetectedByCNYLeft() == True and mySensors.isBorderDetectedByCNYRight() == True:
+                        myMotors.motorLeftControl(0)    # min: 10000, max: 100000 ?
+                        myMotors.motorRightControl(0)
+                        print("robot stopped")
+        

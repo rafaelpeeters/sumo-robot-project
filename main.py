@@ -125,7 +125,7 @@ while True:
         # print("our robot id : ", result[0], "opponent id : ", result[12])
         # print("our robot coords : " , result[6:12] , "opponent coords", result[18:24], vector, "angle: ", angle)
         pwmSpeed = int(K*angle)
-        # pwmSpeed = 100000
+        # pwmSpeed = 100000s
 
         if mySensors.isBorderDetectedByCNYLeft() == True or mySensors.isBorderDetectedByCNYRight() == True:
             myMotors.motorLeftControl(-80000)    # min: 10000, max: 100000 ?

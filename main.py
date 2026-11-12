@@ -67,7 +67,7 @@ mySensors = sensorLab.sensors(60000)    # threshold 60000
 
 speedVector = [0, 0]
 
-while True:
+while not ((mySensors.isBorderDetectedByCNYLeft() == True or mySensors.isBorderDetectedByCNYRight() == True) and abs(angle) < 30):
     time.sleep(0.1)
     try :
         format = "h"*24
@@ -109,14 +109,22 @@ while True:
 
         speedX = speedVector[0] - middleCoord[0]
         speedY = speedVector[1] - middleCoord[1]
+
+        print("Old Coord X", speedVector[0])
+        print("New Coord X", middleCoord[0])
+        print("Old Coord Y", speedVector[1])
+        print("New Coord Y", middleCoord[1])
+        print("Opponent Vector", oppVector)
+
         speedVector = middleCoord
 
         # print("Speed X", speedX, "Speed Y", speedY)
 
-        if abs(speedX) > 2 or abs(speedY) > 2:
+        if abs(speedX) > 1 or abs(speedY) > 1:
             attackSpeed = 50000
         else:
             attackSpeed = 80000
+
 
         print("Speed X:", speedX)
         print("Speed Y:", speedY)
@@ -147,7 +155,11 @@ while True:
                 # print(mySensors.isBorderDetectedByCNYLeft())
                 # print(mySensors.isBorderDetectedByCNYRight())
                 if  mySensors.isBorderDetectedByCNYLeft() == False and mySensors.isBorderDetectedByCNYRight() == False:
+
                     myMotors.motorLeftControl(attackSpeed)    # min: 10000, max: 100000 ?
+                    # myMotors.motorRightControl(0)
+                    # time.sleep(0.1)
+                    # myMotors.motorLeftControl(0)    # min: 10000, max: 100000 ?
                     myMotors.motorRightControl(attackSpeed)
                     # print("moving forward")
                 # print(mySensors.isBorderDetectedByCNYLeft())

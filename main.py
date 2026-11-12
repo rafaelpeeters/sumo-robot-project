@@ -42,9 +42,9 @@ wlan.connect(ssid, password)
 
 
 while not wlan.isconnected():
-    # print("Waiting to connect:", end='*\r')
+    print("Waiting to connect:", end='*\r')
     time.sleep(0.5)
-    # print("Waiting to connect:", end='-\r')
+    print("Waiting to connect:", end='-\r')
     time.sleep(0.5)
  
 # print(wlan.ifconfig())
@@ -67,12 +67,12 @@ mySensors = sensorLab.sensors(60000)    # threshold 60000
 
 speedVector = [0, 0]
 
-while not ((mySensors.isBorderDetectedByCNYLeft() == True or mySensors.isBorderDetectedByCNYRight() == True) and abs(angle) < 30):
-    time.sleep(0.1)
+while True:
+    time.sleep(0.2)
     try :
         format = "h"*24
         format = "<" + format
-        # print("waiting for the data", end='-\r')
+        print("waiting for the data", end='-\r')
         data = s.recvfrom(1024)
         data = data[0]
         result = struct.unpack(format, data)
@@ -121,9 +121,9 @@ while not ((mySensors.isBorderDetectedByCNYLeft() == True or mySensors.isBorderD
         # print("Speed X", speedX, "Speed Y", speedY)
 
         if abs(speedX) > 1 or abs(speedY) > 1:
-            attackSpeed = 50000
+            attackSpeed = 30000
         else:
-            attackSpeed = 80000
+            attackSpeed = 70000
 
 
         print("Speed X:", speedX)
@@ -152,8 +152,8 @@ while not ((mySensors.isBorderDetectedByCNYLeft() == True or mySensors.isBorderD
             else:
                 myMotors.motorRotationDirectionControl(0)
                 # print("robot not rotating")
-                # print(mySensors.isBorderDetectedByCNYLeft())
-                # print(mySensors.isBorderDetectedByCNYRight())
+                print(mySensors.isBorderDetectedByCNYLeft())
+                print(mySensors.isBorderDetectedByCNYRight())
                 if  mySensors.isBorderDetectedByCNYLeft() == False and mySensors.isBorderDetectedByCNYRight() == False:
 
                     myMotors.motorLeftControl(attackSpeed)    # min: 10000, max: 100000 ?
@@ -162,8 +162,10 @@ while not ((mySensors.isBorderDetectedByCNYLeft() == True or mySensors.isBorderD
                     # myMotors.motorLeftControl(0)    # min: 10000, max: 100000 ?
                     myMotors.motorRightControl(attackSpeed)
                     # print("moving forward")
-                # print(mySensors.isBorderDetectedByCNYLeft())
-                # print(mySensors.getCNY1Left())
+                print(mySensors.isBorderDetectedByCNYLeft())
+                print(mySensors.getCNY1Left())
+                print(mySensors.isBorderDetectedByCNYRight())
+                print(mySensors.getCNY2Right())
                 if mySensors.isBorderDetectedByCNYLeft() == True or mySensors.isBorderDetectedByCNYRight() == True:
                                 myMotors.motorLeftControl(0)    # min: 10000, max: 100000 ?
                                 myMotors.motorRightControl(0)
@@ -175,6 +177,13 @@ while not ((mySensors.isBorderDetectedByCNYLeft() == True or mySensors.isBorderD
         # print(mySensors.isBorderDetectedByCNYLeft())
         # print(mySensors.getCNY1Left())
         if mySensors.isBorderDetectedByCNYLeft() == True or mySensors.isBorderDetectedByCNYRight() == True:
-                        myMotors.motorLeftControl(0)    # min: 10000, max: 100000 ?
-                        myMotors.motorRightControl(0)
-                        # print("robot stopped")
+            myMotors.motorLeftControl(-80000)    # min: 10000, max: 100000 ?
+            myMotors.motorRightControl(-80000)
+            time.sleep(0.5)
+            myMotors.motorLeftControl(0)
+            myMotors.motorRightControl(0)
+            # print("robot stopped")
+
+
+
+# not ((mySensors.isBorderDetectedByCNYLeft() == True or mySensors.isBorderDetectedByCNYRight() == True) and abs(angle) < 30)

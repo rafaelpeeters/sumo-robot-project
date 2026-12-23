@@ -1,4 +1,4 @@
-import motorLab
+import source.motorLab as motorLab
 import time
 
 myMotors = motorLab.motors() 
